@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VLOCK STUDIO by RC — Premium Light Architectural Theme
+   Design tokens
+   ============================================================ */
+@theme {
+  /* Surfaces */
+  --color-background: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f1eb;
+  --color-surface-alt: #efede7;
+  --color-surface-deep: #e8e5dd;
+
+  /* Ink / type */
+  --color-ink: #171717;
+  --color-ink-soft: #1f1f1f;
+  --color-ink-muted: #5f5b54;
+  --color-ink-faint: #77736b;
+
+  /* Accent */
+  --color-accent: #a88a5a;
+  --color-accent-soft: #c5a880;
+  --color-accent-wash: #f4ede1;
+
+  /* Lines */
+  --color-line: #ddd9d0;
+  --color-line-soft: #e7e4dd;
+
+  /* Status (semantic, used with text labels — never color alone) */
+  --color-ok: #4d7c5f;
+  --color-ok-soft: #e9f1eb;
+  --color-warn: #a07a2a;
+  --color-warn-soft: #f6eed9;
+  --color-danger: #a14a3f;
+  --color-danger-soft: #f7e9e6;
+  --color-info: #4a6a8a;
+  --color-info-soft: #e9eff5;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(23 23 23 / 0.04), 0 10px 28px rgb(23 23 23 / 0.06);
+  --shadow-card: 0 1px 2px rgb(23 23 23 / 0.04), 0 2px 6px rgb(23 23 23 / 0.04),
+    0 18px 44px rgb(23 23 23 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(23 23 23 / 0.05), 0 24px 56px rgb(23 23 23 / 0.12);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Scrollbar (subtle, light) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+  border: 2px solid var(--color-background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-soft);
+}
+
+/* ============================================================
+   Editorial helpers
+   ============================================================ */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.serif-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.prose-light p + p {
+  margin-top: 1rem;
+}
+.prose-light p {
+  color: var(--color-ink-muted);
+  line-height: 1.75;
+}
+
+/* ============================================================
+   Accessibility: reduce motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Utility: no horizontal overflow
+   ============================================================ */
+.overflow-safe {
+  overflow-x: clip;
+}
+
+img {
+  user-select: none;
+}
